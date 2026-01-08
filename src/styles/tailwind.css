@@ -1,0 +1,144 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Primary Color Scheme - Dark Brown */
+    --primary-900: #2d1f1f;      /* Darkest brown */
+    --primary-800: #472d2d;      /* Main brand color */
+    --primary-700: #5a3a3a;      /* Dark variant */
+    --primary-600: #6b4545;      /* Medium brown */
+    --primary-500: #7d5555;      /* Standard brown */
+    --primary-400: #8b6b6b;      /* Light brown */
+    --primary-300: #a08080;      /* Lighter brown */
+    --primary-200: #c9b8b8;      /* Very light brown */
+    --primary-100: #e8dfdf;      /* Cream brown */
+    --primary-50: #f5f1f1;       /* Background tint */
+
+    /* Secondary Accent Colors */
+    --accent-gold: #d4af37;      /* Sophisticated gold */
+    --accent-copper: #cd853f;    /* Warm copper */
+    --accent-sage: #87a96b;      /* Muted green */
+    --accent-blue: #6b8caf;      /* Dusty blue */
+
+    /* Neutral Colors */
+    --neutral-white: #faf8f5;    /* Warm white */
+    --neutral-cream: #f0ebe5;    /* Soft beige */
+    --neutral-light: #e6ddd7;    /* Light neutral */
+    --neutral-medium: #8b7d7d;   /* Warm gray */
+    --neutral-dark: #2d2d2d;     /* Charcoal text */
+
+    /* Core Colors */
+    --color-background: #faf8f5; /* Warm white */
+    --color-foreground: #2d2d2d; /* Charcoal */
+    --color-border: #e8dfdf; /* Light brown */
+    --color-input: #faf8f5; /* Warm white */
+    --color-ring: #d4af37; /* Gold */
+    
+    /* Card Colors */
+    --color-card: #faf8f5; /* Warm white */
+    --color-card-foreground: #2d2d2d; /* Charcoal */
+    --color-popover: #faf8f5; /* Warm white */
+    --color-popover-foreground: #2d2d2d; /* Charcoal */
+    
+    /* Muted Colors */
+    --color-muted: #f0ebe5; /* Soft beige */
+    --color-muted-foreground: #8b7d7d; /* Warm gray */
+    
+    /* Primary Colors */
+    --color-primary: #472d2d; /* Dark brown */
+    --color-primary-foreground: #faf8f5; /* Warm white */
+    
+    /* Secondary Colors */
+    --color-secondary: #f0ebe5; /* Soft beige */
+    --color-secondary-foreground: #472d2d; /* Dark brown */
+    
+    /* Accent Colors */
+    --color-accent: #472d2d; /* Dark brown */
+    --color-accent-foreground: #faf8f5; /* Warm white */
+    
+    /* Destructive Colors */
+    --color-destructive: #cd853f; /* Copper orange */
+    --color-destructive-foreground: #2d1f1f; /* Dark brown */
+    
+    /* Success Colors */
+    --color-success: #87a96b; /* Sage green */
+    --color-success-foreground: #2d1f1f; /* Dark brown */
+    
+    /* Warning Colors */
+    --color-warning: #d4af37; /* Gold */
+    --color-warning-foreground: #2d1f1f; /* Dark brown */
+    
+    /* Error Colors */
+    --color-error: #cd853f; /* Copper orange */
+    --color-error-foreground: #2d1f1f; /* Dark brown */
+    
+    /* Surface Color */
+    --color-surface: #faf8f5; /* Warm white */
+    
+    /* Text Colors */
+    --color-text-primary: #2d2d2d; /* Charcoal */
+    --color-text-secondary: #8b7d7d; /* Warm gray */
+  }
+
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', sans-serif;
+  }
+  
+  .font-data {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer utilities {
+  .glass-morphism {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    background: rgba(250, 248, 245, 0.8);
+    border: 1px solid rgba(232, 223, 223, 0.2);
+  }
+  
+  .shadow-subtle {
+    box-shadow: 0 1px 3px 0 rgba(71, 45, 45, 0.05), 0 1px 2px 0 rgba(71, 45, 45, 0.05);
+  }
+  
+  .shadow-moderate {
+    box-shadow: 0 4px 6px -1px rgba(71, 45, 45, 0.1), 0 2px 4px -1px rgba(71, 45, 45, 0.06);
+  }
+  
+  .shadow-elevated {
+    box-shadow: 0 8px 25px -5px rgba(71, 45, 45, 0.15), 0 4px 10px -3px rgba(71, 45, 45, 0.1);
+  }
+  
+  .transition-smooth {
+    transition: all 0.2s ease-out;
+  }
+  
+  .transition-moderate {
+    transition: all 0.3s ease-out;
+  }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
